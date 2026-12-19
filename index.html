@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Студия «Я на Маникюре» - маникюр и педикюр в Мытищах</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdf5f8; --card:#ffffff; --line:#f3dbe6;
+  --text:#40202e; --muted:#96707f; --accent:#c94f8c; --accent2:#7a4fa3;
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow-x:hidden;font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+h1,h2,h3{font-family:'Nunito',sans-serif;font-weight:800;line-height:1.2}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0}
+.brand{font-family:'Nunito',sans-serif;font-size:26px;font-weight:900}
+.brand span{color:var(--accent)}
+.top-phone{font-size:17px;font-weight:600;color:var(--text);text-decoration:none}
+.btn{display:inline-block;padding:12px 24px;border-radius:999px;background:var(--accent);color:#fff;font-weight:600;font-size:15px;text-decoration:none;border:none;cursor:pointer}
+.btn.ghost{background:#fff;border:1.5px solid var(--accent);color:var(--accent)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:48px 0 56px}
+.badge{display:inline-flex;gap:8px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13.5px;color:var(--muted);margin-bottom:18px}
+.badge b{color:var(--accent)}
+.hero h1{font-size:42px;margin-bottom:14px}
+.hero h1 em{color:var(--accent);font-style:normal}
+.hero p.lead{font-size:17px;color:var(--muted);margin-bottom:26px;max-width:520px}
+.hero-photo{border-radius:var(--radius);overflow:hidden;border:1.5px solid var(--line);background:var(--card)}
+.hero-photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center}
+.book{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:22px;margin-top:26px;max-width:520px;box-shadow:0 8px 30px rgba(201,79,140,.08)}
+.book h3{font-size:19px;margin-bottom:14px}
+.book-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.book select,.book input{width:100%;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--text);font-size:14.5px;font-family:inherit}
+.book .full{grid-column:1/-1}
+.preview{background:var(--bg);border:1.5px dashed var(--line);border-radius:12px;padding:12px;font-size:13.5px;color:var(--muted);margin-top:12px;min-height:52px}
+.book-actions{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+h2.title{font-size:30px;margin-bottom:8px}
+p.sub{color:var(--muted);margin-bottom:30px;max-width:640px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:10px 18px;font-size:14.5px}
+.chip b{color:var(--accent)}
+.price-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.price-card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:20px}
+.price-card h3{font-size:17px;color:var(--accent);margin-bottom:12px}
+.price-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.price-row:last-child{border-bottom:none}
+.price-row b{white-space:nowrap;font-weight:600}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:20px}
+.step .num{font-family:'Nunito',sans-serif;font-size:28px;font-weight:900;color:var(--accent2);margin-bottom:8px}
+.step h3{font-size:16px;margin-bottom:6px}
+.step p{font-size:13.5px;color:var(--muted)}
+.photos{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ph{border-radius:14px;overflow:hidden;border:1.5px solid var(--line);background:var(--card)}
+.ph img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center}
+.ph.wide img{aspect-ratio:16/9}
+.promises{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.promise{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px;font-size:14px;color:var(--muted)}
+.promise b{display:block;color:var(--text);font-size:15px;margin-bottom:4px}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.masters{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.master{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:20px}
+.master h3{font-size:19px;color:var(--accent);margin-bottom:4px}
+.master .m-spec{font-size:13.5px;font-weight:600;margin-bottom:6px}
+.master .m-rate{font-size:13px;color:var(--accent2);font-weight:600;margin-bottom:8px}
+.master .m-photo{border-radius:14px;overflow:hidden;border:1.5px solid var(--line);margin-bottom:12px}
+.master .m-photo img{display:block;width:100%;height:auto;max-height:340px;object-fit:contain;object-position:center;background:#f9edf3}
+.rev{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:20px;font-size:14px;color:var(--muted)}
+.rev .who{color:var(--accent);font-weight:600;font-size:13.5px;margin-top:12px}
+.rev .date{color:var(--muted);font-size:12.5px}
+.stars{color:var(--accent);letter-spacing:2px;margin-bottom:10px}
+.faq{max-width:760px}
+.faq details{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:600;font-size:15px}
+.faq p{margin-top:10px;color:var(--muted);font-size:14px}
+.contacts{display:grid;grid-template-columns:1fr 1fr;gap:24px;background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:30px}
+.contacts h3{font-size:20px;margin-bottom:14px;color:var(--accent)}
+.contacts p{margin-bottom:8px;font-size:15px;color:var(--muted)}
+.contacts b{color:var(--text)}
+.socials{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+footer{padding:26px 0 90px;text-align:center;color:var(--muted);font-size:13px}
+.dock{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1.5px solid var(--line);display:flex;gap:10px;justify-content:center;padding:10px;z-index:50}
+.dock a{flex:1;max-width:180px;text-align:center;padding:11px;border-radius:999px;background:var(--bg);border:1.5px solid var(--line);color:var(--text);text-decoration:none;font-size:14px;font-weight:600}
+.dock a.pri{background:var(--accent);color:#fff;border-color:var(--accent)}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .price-grid,.reviews,.masters{grid-template-columns:1fr 1fr}
+  .steps,.promises,.photos{grid-template-columns:1fr 1fr}
+  .contacts{grid-template-columns:1fr}
+  .hero h1{font-size:30px}
+}
+@media (max-width:600px){
+  .top-phone{display:none}
+  .brand{font-size:19px}
+  .badge{white-space:normal;flex-wrap:wrap;border-radius:14px}
+  .top .btn{padding:10px 14px;font-size:13px}
+  .price-grid,.reviews,.steps,.promises,.photos,.masters{grid-template-columns:1fr}
+  .book-grid{grid-template-columns:1fr}
+  section{padding:44px 0}
+  .dock a{max-width:none;font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <div class="brand">Я на Маникюре <span>· студия маникюра</span></div>
+  <div>
+    <a class="top-phone" href="tel:+79154641726">+7 (915) 464-17-26</a>
+    <a class="btn" href="#zapis" style="margin-left:14px">Записаться</a>
+  </div>
+</header>
+
+<section class="wrap hero" id="zapis">
+  <div>
+    <div class="badge">★ <b>5,0</b> · 115 оценок на Яндекс.Картах · «Хорошее место 2026»</div>
+    <h1>Маникюр, к которому <em>хочется</em> возвращаться</h1>
+    <p class="lead">Ногтевая студия на улице Белобородова в Мытищах. Ежедневно с 10:00 до 22:00. Онлайн-запись: выбираете услугу, мастера и время - как на Яндекс.Картах.</p>
+    <form class="book" onsubmit="return false">
+      <h3>Онлайн-запись</h3>
+      <div class="book-grid">
+        <select id="f-master">
+          <option>Любой специалист</option>
+          <option>Яна Андрущук (ведущий мастер)</option>
+        </select>
+        <select id="f-svc">
+          <optgroup label="Маникюр">
+            <option>Комбинированный маникюр - 1400 ₽</option>
+            <option>Аппаратный маникюр</option>
+            <option>Японский маникюр - 1900 ₽</option>
+            <option>Медицинский маникюр</option>
+            <option>Маникюр мужской / детский</option>
+            <option>Наращивание ногтей</option>
+            <option>Лёгкие дизайны - 100 ₽</option>
+            <option>Артдизайн любой сложности</option>
+          </optgroup>
+          <optgroup label="Педикюр">
+            <option>Полный педикюр (ведущий мастер) - 3800 ₽</option>
+            <option>SMART-педикюр</option>
+            <option>Комби-педикюр</option>
+            <option>Медицинский педикюр / подология</option>
+          </optgroup>
+          <optgroup label="Уход">
+            <option>Парафинотерапия</option>
+            <option>SPA-маникюр</option>
+          </optgroup>
+          <option>Другое (уточню в сообщении)</option>
+        </select>
+        <select id="f-day"></select>
+        <select id="f-time">
+          <option>10:00</option><option>11:00</option><option>12:00</option><option>13:00</option>
+          <option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option>
+          <option>18:00</option><option>19:00</option><option>20:00</option><option>21:00</option>
+        </select>
+        <input id="f-name" type="text" placeholder="Ваше имя">
+        <input id="f-phone" type="tel" placeholder="Телефон +7" class="full">
+      </div>
+      <div class="preview" id="preview"></div>
+      <div class="book-actions">
+        <button class="btn" onclick="copyRequest()">Скопировать заявку</button>
+        <a class="btn ghost" href="https://t.me/+79154641726" target="_blank" rel="noopener">Telegram</a>
+        <a class="btn ghost" href="tel:+79154641726">Позвонить</a>
+      </div>
+    </form>
+  </div>
+  <div class="hero-photo"><img src="assets/hero-pink.jpg" alt="Студия «Я на Маникюре» - маникюр"></div>
+</section>
+
+<section class="wrap">
+  <h2 class="title">Что делаем</h2>
+  <p class="sub">Ногти - от аккуратной классики до сложного артдизайна.</p>
+  <div class="chips">
+    <div class="chip"><b>Маникюр</b> · аппаратный, комбинированный, японский, медицинский</div>
+    <div class="chip"><b>Педикюр</b> · SMART, комби, медицинский, мужской</div>
+    <div class="chip">Наращивание ногтей</div>
+    <div class="chip">Артдизайн и дизайн ногтей</div>
+    <div class="chip">Подология</div>
+    <div class="chip">Парафинотерапия и SPA-уход</div>
+    <div class="chip">Маникюр мужской и детский</div>
+    <div class="chip">Брови и ресницы</div>
+    <div class="chip">Подарочные сертификаты</div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 class="title">Наш мастер</h2>
+  <p class="sub">К Яне записываются по имени - так же, как на Яндекс.Картах. Клиенты ходят к ней по 4, а кто-то и все 10 лет.</p>
+  <div class="masters">
+    <div class="master">
+      <div class="m-photo"><img src="assets/master-yana.jpg" alt="Яна Андрущук - ведущий мастер"></div>
+      <h3>Яна Андрущук</h3>
+      <div class="m-spec">Ведущий мастер · маникюр и педикюр</div>
+      <div class="m-rate">★ 5,0 на Яндекс.Картах</div>
+      <p style="font-size:14px;color:var(--muted)">Видит ногти как холст: подберёт форму и цвет точно под вас, а дизайн сделает одним взмахом кисточки. Ловит настроение гостя - с кем-то шутит, с кем-то молчит. Инструменты стерильные, покрытие носится долго.</p>
+    </div>
+    <div class="master">
+      <div class="m-photo"><img src="assets/master-work.jpg" alt="Мастер за работой"></div>
+      <h3>Запись к Яне</h3>
+      <div class="m-spec">Выбор услуги, мастера и времени</div>
+      <div class="m-rate">Как на карточке в Яндекс.Картах</div>
+      <p style="font-size:14px;color:var(--muted)">В форме записи выше выберите услугу, укажите «Яна Андрущук (ведущий мастер)», день и время - заявка уйдёт в Telegram или по телефону. В кресле - кофе и вкусняхи, время пролетает незаметно.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 class="title">Прайс</h2>
+  <p class="sub">Популярные позиции с ценами из карточки студии на Яндекс.Картах.</p>
+  <div class="price-grid">
+    <div class="price-card">
+      <h3>Маникюр</h3>
+      <div class="price-row"><span>Комбинированный маникюр</span><b>1400 ₽</b></div>
+      <div class="price-row"><span>Японский маникюр</span><b>1900 ₽</b></div>
+      <div class="price-row"><span>Лёгкие дизайны</span><b>от 100 ₽</b></div>
+      <div class="price-row"><span>Медицинский маникюр</span><b>по записи</b></div>
+    </div>
+    <div class="price-card">
+      <h3>Педикюр</h3>
+      <div class="price-row"><span>Полный педикюр (ведущий мастер)</span><b>3800 ₽</b></div>
+      <div class="price-row"><span>SMART-педикюр</span><b>уточняйте</b></div>
+      <div class="price-row"><span>Медицинский педикюр / подология</span><b>уточняйте</b></div>
+      <div class="price-row"><span>Парафинотерапия</span><b>уточняйте</b></div>
+    </div>
+  </div>
+  <p class="note">Полный прайс и свободное время - по телефону +7 (915) 464-17-26 или в Telegram. Точную стоимость мастер называет до начала работы.</p>
+</section>
+
+<section class="wrap">
+  <h2 class="title">Первый визит - по шагам</h2>
+  <p class="sub">Как проходит запись и приём для нового гостя.</p>
+  <div class="steps">
+    <div class="step"><div class="num">1</div><h3>Записываетесь</h3><p>По телефону, в Telegram или через форму на этой странице. Выбираете услугу, мастера и удобное время.</p></div>
+    <div class="step"><div class="num">2</div><h3>Знакомитесь</h3><p>Встретим, предложим кофе и вкусняхи. Обсудим форму, цвет и дизайн - покажем варианты.</p></div>
+    <div class="step"><div class="num">3</div><h3>Работаем</h3><p>Маникюр или педикюр аккуратно и в оговорённое время. Инструменты стерильные, инструменты вскрываем при вас.</p></div>
+    <div class="step"><div class="num">4</div><h3>Возвращаетесь</h3><p>Покрытие носится долго, напомним, когда пора на коррекцию. Можно взять подарочный сертификат близким.</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 class="title">Работы и салон изнутри</h2>
+  <p class="sub">Реальные фото работ мастера и студии.</p>
+  <div class="photos">
+    <div class="ph"><img src="assets/work-nude.jpg" alt="Маникюр - нюдовое покрытие"></div>
+    <div class="ph"><img src="assets/work-navy.jpg" alt="Маникюр - тёмно-синий"></div>
+    <div class="ph"><img src="assets/work-bordo.jpg" alt="Маникюр - бордо"></div>
+    <div class="ph"><img src="assets/work-pastel.jpg" alt="Маникюр - пастель"></div>
+    <div class="ph"><img src="assets/work-leo.jpg" alt="Дизайн - леопард"></div>
+    <div class="ph"><img src="assets/work-blue.jpg" alt="Маникюр - синий"></div>
+    <div class="ph"><img src="assets/work-red.jpg" alt="Маникюр - красный"></div>
+    <div class="ph"><img src="assets/work-white.jpg" alt="Маникюр - белый френч"></div>
+    <div class="ph"><img src="assets/work-black.jpg" alt="Маникюр - чёрный"></div>
+    <div class="ph"><img src="assets/work-beige.jpg" alt="Маникюр - бежевый"></div>
+    <div class="ph"><img src="assets/pedi-lavanda.jpg" alt="Педикюр"></div>
+    <div class="ph"><img src="assets/pedi-red.jpg" alt="Педикюр"></div>
+  </div>
+  <div class="photos" style="margin-top:12px">
+    <div class="ph wide"><img src="assets/salon-place.jpg" alt="Рабочее место мастера"></div>
+    <div class="ph wide"><img src="assets/salon-lamp.jpg" alt="Студия - рабочая зона"></div>
+    <div class="ph wide"><img src="assets/salon-table.jpg" alt="Студия - зона маникюра"></div>
+    <div class="ph wide"><img src="assets/salon-tools.jpg" alt="Инструменты и стерилизация"></div>
+    <div class="ph wide"><img src="assets/facade.jpg" alt="Вход в студию"></div>
+    <div class="ph wide"><img src="assets/street.jpg" alt="Улица Белобородова, 15"></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 class="title">Что обещаем</h2>
+  <p class="sub">Четыре простых правила, по которым работает студия.</p>
+  <div class="promises">
+    <div class="promise"><b>Цена до начала работы</b>Стоимость называет мастер сразу - без сюрпризов на кассе.</div>
+    <div class="promise"><b>Стерильность</b>Инструменты проходят обработку после каждого клиента, крафт-пакеты вскрываем при вас.</div>
+    <div class="promise"><b>Ваш ритм</b>Хотите поболтать - поговорим, хотите тишины - молчим. Кофе и вкусняхи включены.</div>
+    <div class="promise"><b>Работаем каждый день</b>Открыты 10:00-22:00 без выходных. Можно прийти с собакой до 35 см.</div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 class="title">Отзывы гостей</h2>
+  <p class="sub">Дословные отзывы с Яндекс.Карт.</p>
+  <div class="reviews">
+    <div class="rev">
+      <div class="stars">★★★★★</div>
+      «Мастер Яна определенно знает толк в своей работе! Яна любит то, что делает, и делает то, что любит. Процедура проходит в комфортной обстановке, мастер внимательно и аккуратно работает с клиентом. Маникюр получился отличный! От всей души рекомендую эту студию и мастера Яну.»
+      <div class="who">Dari Sushcheva</div><div class="date">14 июля</div>
+    </div>
+    <div class="rev">
+      <div class="stars">★★★★★</div>
+      «Яна, хочу сказать тебе огромное спасибо за твои золотые руки и профессионализм! Форма ногтей получилась идеальной - ровная и изящная, а цвет ты подобрала именно тот, о котором я мечтала. Покрытие безупречное, и настроение после твоего кабинета - прекрасное. Ты не просто делаешь маникюр, ты создаёшь красоту и уют.»
+      <div class="who">Елена Баранецкая</div><div class="date">13 декабря</div>
+    </div>
+    <div class="rev">
+      <div class="stars">★★★★★</div>
+      «Хожу к Яне уже 10 лет, и это говорит само за себя! За это время ни разу не возникло желания сменить мастера. Настоящий профессионал, который знает мои предпочтения лучше меня самой. Маникюр всегда идеальный, носится отлично, а время в кресле пролетает незаметно за приятной беседой. А какие шедевры творит одним взмахом кисточки!»
+      <div class="who">Екатерина Ш.</div><div class="date">11 марта</div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 class="title">Вопросы и ответы</h2>
+  <div class="faq">
+    <details>
+      <summary>Есть ли онлайн-запись?</summary>
+      <p>Да. На карточке студии на Яндекс.Картах запись открыта: выбираете услугу, специалиста и время. Так же работает и форма на этой странице - заявку можно отправить в Telegram или продиктовать по телефону +7 (915) 464-17-26.</p>
+    </details>
+    <details>
+      <summary>Можно записаться к конкретному мастеру?</summary>
+      <p>Да, к ведущему мастеру Яне Андрущук - выберите её имя в форме записи. Клиенты ходят к Яне годами: кто-то 4 года, а кто-то все 10.</p>
+    </details>
+    <details>
+      <summary>Сколько стоит маникюр?</summary>
+      <p>Комбинированный маникюр - 1400 ₽, японский - 1900 ₽, лёгкие дизайны - от 100 ₽, полный педикюр у ведущего мастера - 3800 ₽. Остальные цены мастер называет при записи - до начала работы.</p>
+    </details>
+    <details>
+      <summary>Где вы находитесь?</summary>
+      <p>Мытищи, улица Белобородова, 15 - от остановки «Улица Комарова» 159 метров. Работаем ежедневно 10:00-22:00, есть парковка и Wi-Fi.</p>
+    </details>
+    <details>
+      <summary>Можно прийти с собакой?</summary>
+      <p>Да, мы любим гостей с собаками - разрешено с собаками до 35 см. Предупредите о питомце при записи.</p>
+    </details>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="contacts">
+    <div>
+      <h3>Контакты</h3>
+      <p><b>Адрес:</b> Мытищи, улица Белобородова, 15</p>
+      <p><b>Часы работы:</b> ежедневно 10:00 - 22:00</p>
+      <p><b>Телефон:</b> <a href="tel:+79154641726" style="color:var(--accent)">+7 (915) 464-17-26</a></p>
+      <div class="socials">
+        <a class="btn ghost" href="https://t.me/+79154641726" target="_blank" rel="noopener">Telegram</a>
+        <a class="btn ghost" href="https://wa.me/+79154641726" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <div>
+      <h3>Как добраться</h3>
+      <p>Мытищи, улица Белобородова, 15 - 159 метров от остановки «Улица Комарова». Есть парковка и Wi-Fi, оплата картой.</p>
+      <p style="margin-top:14px"><a class="btn" href="https://yandex.ru/maps/org/ya_na_manikyure/188681858743/" target="_blank" rel="noopener">Открыть на Яндекс.Картах</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Ногтевая студия «Я на Маникюре», Мытищи · Демонстрационный сайт - показывает, как может выглядеть страница студии с онлайн-записью</div>
+</footer>
+
+<div class="dock">
+  <a class="pri" href="tel:+79154641726">Позвонить</a>
+  <a href="https://t.me/+79154641726" target="_blank" rel="noopener">Telegram</a>
+  <a href="https://wa.me/+79154641726" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+<script>
+(function(){
+  var day = document.getElementById('f-day');
+  var opts = [];
+  var now = new Date();
+  for (var i = 1; i <= 7; i++) {
+    var d = new Date(now); d.setDate(now.getDate() + i);
+    var label = d.toLocaleDateString('ru-RU', {weekday:'long', day:'numeric', month:'long'});
+    opts.push('<option>' + label + '</option>');
+  }
+  day.innerHTML = opts.join('');
+  function upd(){
+    var master = document.getElementById('f-master').value;
+    var svc = document.getElementById('f-svc').value;
+    var name = document.getElementById('f-name').value || '(имя)';
+    var phone = document.getElementById('f-phone').value || '(телефон)';
+    document.getElementById('preview').textContent =
+      'Здравствуйте! Хочу записаться: ' + svc + '. Мастер: ' + master +
+      '. День: ' + day.value + ', время: ' + document.getElementById('f-time').value +
+      '. ' + name + ', ' + phone;
+  }
+  ['f-master','f-svc','f-day','f-time','f-name','f-phone'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', upd);
+    document.getElementById(id).addEventListener('change', upd);
+  });
+  upd();
+  window.copyRequest = function(){
+    var text = document.getElementById('preview').textContent;
+    if (navigator.clipboard) { navigator.clipboard.writeText(text); }
+    var b = document.querySelector('.book-actions .btn');
+    b.textContent = 'Скопировано - вставьте в мессенджер';
+    setTimeout(function(){ b.textContent = 'Скопировать заявку'; }, 2500);
+  };
+})();
+</script>
+</body>
+</html>
